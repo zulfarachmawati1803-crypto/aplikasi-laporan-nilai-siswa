@@ -1,0 +1,91 @@
+<%- include("partials/ejs-helpers") %>
+<% if (message) { %>
+  <div id="flashMessage"
+       style="padding:10px; margin:10px 0; border-radius:5px;
+              <% if (message.type === 'success') { %>
+                background:#d4edda; color:#155724; border:1px solid #c3e6cb;
+              <% } else { %>
+                background:#f8d7da; color:#721c24; border:1px solid #f5c6cb;
+              <% } %>">
+    <%= message.text %>
+  </div>
+  <script>
+    setTimeout(() => {
+      const msg = document.getElementById('flashMessage');
+      if (msg) msg.style.display = 'none';
+    }, 3000);
+  </script>
+<% } %>
+
+<div class="bg-white rounded-2xl p-6 shadow card mb-6">
+  <h2 class="font-semibold mb-4">Input Nilai</h2>
+  <form method="post" action="/grades" class="grid md:grid-cols-5 gap-3">
+    <div class="md:col-span-2">
+      <label class="block text-sm mb-1">Siswa</label>
+      <select name="student_id" class="w-full border rounded-xl px-3 py-2">
+        <% students.forEach(s => { %>
+          <option value="<%= s.id %>"><%= s.nama %> - <%= s.kelas %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Mapel</label>
+      <input name="mapel" class="w-full border rounded-xl px-3 py-2" placeholder="Contoh: Al-Qur'an"/>
+    </div>
+    <div>
+      <label class="block text-sm mb-1">Nilai</label>
+      <input name="nilai" type="number" min="0" max="100" class="w-full border rounded-xl px-3 py-2"/>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="block text-sm mb-1">Semester</label>
+        <select name="semester" class="w-full border rounded-xl px-3 py-2">
+          <option>Ganjil</option>
+          <option>Genap</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Tahun</label>
+        <input name="tahun" class="w-full border rounded-xl px-3 py-2" placeholder="2025/2026"/>
+      </div>
+    </div>
+    <div class="md:col-span-5">
+      <button class="bg-sage-700 text-white rounded-xl px-4 py-2">Simpan</button>
+    </div>
+  </form>
+</div>
+
+<div class="bg-white rounded-2xl p-6 shadow card">
+  <h2 class="font-semibold mb-4">Daftar Nilai</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead><tr class="border-b">
+        <th class="text-left p-2">Siswa</th>
+        <th class="text-left p-2">Kelas</th>
+        <th class="text-left p-2">Mapel</th>
+        <th class="text-left p-2">Nilai</th>
+        <th class="text-left p-2">Semester</th>
+        <th class="text-left p-2">Tahun</th>
+        <th class="text-left p-2">Aksi</th>
+      </tr></thead>
+      <tbody>
+        <% rows.forEach(r => { %>
+          <tr class="border-b hover:bg-[var(--sage-100)] transition">
+            <td class="p-2"><%= r.siswa_nama %></td>
+            <td class="p-2"><%= r.kelas %></td>
+            <td class="p-2"><%= r.mapel %></td>
+            <td class="p-2"><%= r.nilai %></td>
+            <td class="p-2"><%= r.semester %></td>
+            <td class="p-2"><%= r.tahun %></td>
+            <td class="p-2">
+              <a class="px-3 py-1 rounded-lg border" href="/grades/raport/<%= r.student_id %>" target="_blank">Lihat Raport</a>
+              <form method="post" action="/grades/<%= r.id %>/delete" class="inline" onsubmit="return confirm('Hapus nilai ini?')">
+                <button class="px-3 py-1 rounded-lg border">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

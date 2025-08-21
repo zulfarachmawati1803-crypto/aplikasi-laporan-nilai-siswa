@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Raport - <%= student.nama %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="/public/css/styles.css" rel="stylesheet"/>
+  <style>
+    @media print {
+      .no-print { display: none; }
+      body * { visibility: hidden; }
+      #raport, #raport * { visibility: visible; }
+      #raport {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-black p-8">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- START: Raport Area -->
+    <div id="raport">
+
+      <!-- Header Sekolah -->
+      <div class="flex items-center space-x-4 mb-6">
+        <img src="/public/img/logo.png" class="h-16 w-16 rounded-full" alt="Logo"/>
+        <div>
+          <div class="font-bold text-xl">Lembaga Pendidikan Islam Nahdlatul Ishlahiyah Karawang</div>
+          <div class="text-sm">
+            Jl. Wirasaba No. 3-4 RT.001/RW.004 Sananga Timur, Kel. Adiarsa Timur, 
+            Kec. Karawang Timur,<br>Kab. Karawang 41314
+          </div>
+        </div>
+      </div>
+
+      <!-- Judul -->
+      <h1 class="text-center text-2xl font-bold mb-4">Laporan Nilai</h1>
+      
+      <!-- Data Siswa -->
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <div><b>Nama:</b> <%= student.nama %></div>
+          <div><b>Nomor Induk:</b> <%= student.nomorinduk %></div>
+          <div><b>Kelas:</b> <%= student.kelas %></div>
+        </div>
+        <div>
+          <div><b>TTL:</b> <%= student.ttl %></div>
+          <div><b>Alamat:</b> <%= student.alamat %></div>
+          <div><b>Tahun:</b> <%= (grades[0]?.tahun) || '' %></div>
+        </div>
+      </div>
+
+      <!-- Tabel Nilai -->
+      <table class="w-full border text-sm mb-8">
+        <thead>
+          <tr class="bg-green-200">
+            <th class="border p-2 text-left">Mata Pelajaran</th>
+            <th class="border p-2 text-left">Semester</th>
+            <th class="border p-2 text-right">Nilai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (grades.length > 0) { %>
+            <% grades.forEach(g => { %>
+              <tr>
+                <td class="border p-2"><%= g.mapel %></td>
+                <td class="border p-2"><%= g.semester %></td>
+                <td class="border p-2 text-right"><%= g.nilai %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="3" class="border p-2 text-center text-gray-500">
+                Data nilai belum tersedia
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+      <!-- Tanda Tangan -->
+      <div class="flex justify-between mb-8">
+        <div class="text-center">
+          <div>Wali Kelas</div>
+          <div class="font-bold mt-16">___________________</div>
+        </div>
+        <div class="text-center">
+          <div>Kepala Sekolah</div>
+          <div class="font-bold mt-16">Jafar Shodik, S.Pd</div>
+        </div>
+      </div>
+
+      <!-- Dicetak -->
+      <p class="text-sm text-gray-600 mt-2">
+        Dicetak pada: <%= new Date().toLocaleDateString("id-ID") %>
+      </p>
+
+    </div>
+    <!-- END: Raport Area -->
+
+    <!-- Tombol Navigasi & Cetak -->
+    <div class="no-print flex justify-between mt-4">
+      <a href="/raport" class="bg-gray-500 text-white rounded-xl px-4 py-2">Kembali ke Data Siswa</a>
+      <button onclick="window.print()" class="bg-green-700 text-white rounded-xl px-4 py-2">
+        Cetak / Unduh PDF
+      </button>
+    </div>
+
+  </div>
+</body>
+</html>

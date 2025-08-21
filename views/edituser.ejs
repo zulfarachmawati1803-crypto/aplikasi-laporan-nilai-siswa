@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Akun</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Edit Akun</h1>
+  <form action="/users/edit/<%= user.id %>" method="POST">
+    <label>Username:</label><br>
+    <input type="text" name="username" value="<%= user.username %>" required><br><br>
+
+    <label>Nama:</label><br>
+    <input type="text" name="nama" value="<%= user.nama %>" required><br><br>
+
+    <label>Role:</label><br>
+    <select name="role">
+      <option value="admin" <%= user.role === "admin" ? "selected" : "" %>>Admin</option>
+      <option value="guru" <%= user.role === "guru" ? "selected" : "" %>>Guru</option>
+    </select><br><br>
+
+    <button type="submit">Simpan Perubahan</button>
+  </form>
+  <p><a href="/users">⬅ Kembali</a></p>
+</body>
+</html>

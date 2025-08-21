@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title || "Aplikasi Laporan Nilai" %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="/public/css/styles.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-[var(--sage-50)] text-sage-900">
+  <div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-sage-700 text-sage-50 p-4 space-y-2">
+      <div class="flex items-center space-x-3 mb-6">
+        <img src="/public/img/logo.png" class="h-10 w-10 rounded-full logo-spin" alt="Logo"/>
+        <div>
+          <div class="font-bold leading-tight">Nahdlatul Ishlahiyah</div>
+          <div class="text-xs opacity-80">Aplikasi Laporan Nilai</div>
+        </div>
+      </div>
+      <nav class="space-y-2">
+        <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/dashboard">Dashboard</a>
+
+        <% if (user && user.role === 'admin') { %>
+          <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/users">Data Akun</a>          
+          <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/teachers">Data Guru</a>
+          <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/students">Data Siswa</a>
+        <% } %>
+
+        <% if (user && (user.role === 'guru' || user.role === 'admin')) { %>
+          <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/grades">Input Nilai</a>
+          <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/raport">Laporan Nilai</a>  <!-- buka daftar siswa -->
+        <% } %>
+
+        <a class="block px-3 py-2 rounded-xl hover:bg-sage-600 transition" href="/logout">Logout</a>
+      </nav>
+      <div class="mt-8 text-xs opacity-80">
+        <div>Pengguna: <%= user?.nama %> (<%= user?.role %>)</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 flex flex-col">
+      <!-- Header -->
+      <header class="flex items-center justify-between p-4 bg-white border-b border-sage-600">
+        <div class="flex items-center space-x-3">
+          <div>
+            <div class="font-semibold">Aplikasi Laporan Nilai</div>
+            <div class="text-xs opacity-70"></div>
+          </div>
+        </div>
+        <div class="text-sm">Halo, <span class="font-semibold"><%= user?.nama %></span></div>
+      </header>
+
+      <section class="p-6">
+        <%- body %>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-auto p-4 bg-white border-t border-sage-600 text-sm flex justify-between items-center">
+        <div>Jl. Wirasaba No. 3-4 RT.001/RW.004 Sananga Timur Kel. Adiarsa Timur Kec. Karawang Timur Kab. Karawang 41314</div>
+        <div id="clock"></div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function updateClock(){
+      const el = document.getElementById('clock');
+      const now = new Date();
+      const options = { weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit' };
+      el.textContent = new Intl.DateTimeFormat('id-ID', options).format(now);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>

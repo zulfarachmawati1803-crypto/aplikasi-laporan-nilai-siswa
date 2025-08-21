@@ -1,0 +1,96 @@
+<%- include("partials/ejs-helpers") %>
+<% if (message) { %>
+  <div id="flashMessage"
+       style="padding:10px; margin:10px 0; border-radius:5px;
+              <% if (message.type === 'success') { %>
+                background:#d4edda; color:#155724; border:1px solid #c3e6cb;
+              <% } else { %>
+                background:#f8d7da; color:#721c24; border:1px solid #f5c6cb;
+              <% } %>">
+    <%= message.text %>
+  </div>
+  <script>
+    setTimeout(() => {
+      const msg = document.getElementById('flashMessage');
+      if (msg) msg.style.display = 'none';
+    }, 3000);
+  </script>
+<% } %>
+
+<div class="grid md:grid-cols-3 gap-6">
+  <div class="bg-white rounded-2xl p-6 shadow col-span-1 card">
+    <h2 class="font-semibold mb-4">Tambah / Ubah Siswa</h2>
+    <form method="post" action="/students" enctype="multipart/form-data" class="space-y-3" id="studentForm">
+      <input type="hidden" name="id" id="s_id"/>
+      <div><label class="text-sm block">Nomor Induk</label><input name="nis" id="s_nis" class="w-full border rounded-xl px-3 py-2"></div>
+      <div><label class="text-sm block">Nama</label><input name="nama" id="s_nama" class="w-full border rounded-xl px-3 py-2"></div>
+      <div><label class="text-sm block">Kelas</label>
+        <select name="kelas" id="s_kelas" class="w-full border rounded-xl px-3 py-2">
+          <% kelasOptions.forEach(k => { %>
+            <option value="<%= k %>"><%= k %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div><label class="text-sm block">Tempat/Tgl Lahir</label><input name="ttl" id="s_ttl" class="w-full border rounded-xl px-3 py-2"></div>
+      <div><label class="text-sm block">Alamat</label><textarea name="alamat" id="s_alamat" class="w-full border rounded-xl px-3 py-2"></textarea></div>
+      <div><label class="text-sm block">Foto</label><input type="file" name="foto" class="w-full"></div>
+      <div><label class="text-sm block">JK</label>
+        <select name="gender" id="s_gender" class="w-full border rounded-xl px-3 py-2">
+          <option value="L">Laki-laki</option>
+          <option value="P">Perempuan</option>
+        </select>
+      </div>
+      <button class="bg-sage-700 text-white rounded-xl px-4 py-2">Simpan</button>
+    </form>
+  </div>
+
+  <div class="bg-white rounded-2xl p-6 shadow col-span-2 card">
+    <h2 class="font-semibold mb-4">Data Siswa</h2>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead><tr class="border-b">
+          <th class="text-left p-2">Nomor Induk</th>
+          <th class="text-left p-2">Nama</th>
+          <th class="text-left p-2">Kelas</th>
+          <th class="text-left p-2">TTL</th>
+          <th class="text-left p-2">Alamat</th>
+          <th class="text-left p-2">Foto</th>
+          <th class="text-left p-2">Gender</th>
+          <th class="text-left p-2">Aksi</th>
+        </tr></thead>
+        <tbody>
+          <% rows.forEach(r => { %>
+            <tr class="border-b hover:bg-[var(--sage-100)] transition">
+              <td class="p-2"><%= r.nis %></td>
+              <td class="p-2"><%= r.nama %></td>
+              <td class="p-2"><%= r.kelas %></td>
+              <td class="p-2"><%= r.ttl %></td>
+              <td class="p-2"><%= r.alamat %></td>
+              <td class="p-2"><% if (r.foto) { %><img src="<%= r.foto %>" class="h-12 w-12 rounded-lg object-cover"/><% } %></td>
+              <td class="p-2"><%= r.gender %></td>
+              <td class="p-2 flex space-x-2">
+                <button onclick='editStudent(<%- JSON.stringify(r) %>)' class="px-3 py-1 rounded-lg border">Edit</button>
+                <form method="post" action="/students/<%= r.id %>/delete" onsubmit="return confirm('Hapus?')">
+                  <button class="px-3 py-1 rounded-lg border">Hapus</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  function editStudent(r){
+    document.getElementById('studentForm').action = '/students/' + r.id;
+    document.getElementById('s_id').value = r.id;
+    document.getElementById('s_nis').value = r.nis;
+    document.getElementById('s_nama').value = r.nama;
+    document.getElementById('s_kelas').value = r.kelas;
+    document.getElementById('s_ttl').value = r.ttl || '';
+    document.getElementById('s_alamat').value = r.alamat || '';
+    document.getElementById('s_gender').value = r.gender || 'L';
+  }
+</script>

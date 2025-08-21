@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pilih Raport Siswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+  <div class="max-w-3xl mx-auto bg-white shadow-lg rounded-2xl p-6">
+    <!-- Header -->
+    <div class="flex items-center space-x-4 border-b pb-4 mb-6">
+      <img src="/public/img/logo.png" class="h-16 w-16 rounded-full" alt="Logo"/>
+      <div>
+        <div class="font-bold text-xl">Lembaga Pendidikan Islam Nahdlatul Ishlahiyah Karawang</div>
+        <div class="text-sm text-gray-600">Jl. Wirasaba No. 3-4 RT.001/RW.004 Sananga Timur, Karawang Timur</div>
+      </div>
+    </div>
+
+    <!-- Judul -->
+    <h1 class="text-2xl font-bold text-center mb-6">Pilih Siswa untuk Melihat Raport</h1>
+
+    <!-- Daftar siswa -->
+    <ul class="space-y-3">
+      <% students.forEach(s => { %>
+        <li class="p-4 border rounded-lg hover:bg-green-50 flex justify-between items-center">
+          <div>
+            <div class="font-semibold"><%= s.nama %></div>
+            <div class="text-sm text-gray-600">Nomor Induk: <%= s.nomorinduk %> | Kelas: <%= s.kelas %></div>
+          </div>
+          <a href="/grades/raport/<%= s.id %>" 
+             class="bg-green-700 text-white px-4 py-2 rounded-xl hover:bg-green-800">
+             Lihat Raport
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+
+    <% if (students.length === 0) { %>
+      <p class="text-center text-gray-500 mt-6">Belum ada data siswa.</p>
+    <% } %>
+  </div>
+</body>
+</html>

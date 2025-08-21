@@ -1,0 +1,40 @@
+
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  role TEXT CHECK(role IN ('admin','guru')) NOT NULL DEFAULT 'guru',
+  nama TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS teachers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nik TEXT NOT NULL UNIQUE,
+  nama TEXT NOT NULL,
+  ttl TEXT,
+  alamat TEXT,
+  foto TEXT,
+  gender TEXT CHECK(gender IN ('L','P')) NOT NULL DEFAULT 'L'
+);
+
+CREATE TABLE IF NOT EXISTS students (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nis TEXT NOT NULL UNIQUE,
+  nama TEXT NOT NULL,
+  kelas TEXT NOT NULL,
+  ttl TEXT,
+  alamat TEXT,
+  foto TEXT,
+  gender TEXT CHECK(gender IN ('L','P')) NOT NULL DEFAULT 'L'
+);
+
+CREATE TABLE IF NOT EXISTS grades (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  mapel TEXT NOT NULL,
+  nilai INTEGER NOT NULL CHECK (nilai BETWEEN 0 AND 100),
+  semester TEXT DEFAULT 'Genap',
+  tahun TEXT
+);
