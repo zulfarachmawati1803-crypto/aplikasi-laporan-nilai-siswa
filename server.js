@@ -9,7 +9,6 @@ const methodOverride = require('method-override');
 const bcrypt = require('bcryptjs');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
 
 const db = new sqlite3.Database(path.join(__dirname, 'data.db'));
 
@@ -387,10 +386,6 @@ app.get('/grades/raport/:id', ensureAuth, (req, res) => {
   });
 });
 
-// Start
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
 
 app.get("/cek-kolom/:tabel", (req, res) => {
   const tabel = req.params.tabel;
@@ -448,4 +443,9 @@ app.post("/register", async (req, res) => {
       success: null 
     });
   }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
 });
